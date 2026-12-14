@@ -24,3 +24,20 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* The pages use light backgrounds (bg-white / bg-zinc-50) even when the OS
+   is in dark mode, so form fields must not inherit the light dark-mode text
+   color above. Tailwind's default placeholder is 50% of the text color,
+   which was nearly invisible; zinc-500 stays readable but clearly "hint". */
+@layer base {
+  input,
+  textarea,
+  select {
+    color: var(--color-zinc-900);
+  }
+
+  ::placeholder {
+    color: var(--color-zinc-500);
+    opacity: 1; /* Firefox fades placeholders by default */
+  }
+}
