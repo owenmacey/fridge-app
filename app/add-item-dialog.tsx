@@ -73,11 +73,8 @@ export function AddItemDialog({ pastNames = [] }: { pastNames?: readonly string[
   return (
     <>
       <AddItemButton className={`${primaryButton} max-md:hidden`} />
-      {/* On phones: a round button where a thumb can reach it. */}
-      <AddItemButton className="fixed right-4 bottom-5 z-20 inline-flex h-14 items-center gap-2 rounded-full bg-ink px-5 text-base font-bold text-white shadow-[0_8px_24px_rgb(0_0_0/0.3)] md:hidden">
-        <PlusIcon className="size-5" />
-        Add item
-      </AddItemButton>
+      {/* On phones, the Add item button sits with Scan receipt at the
+          bottom of the home page (PhoneActions in app/page.tsx). */}
 
       <dialog
         ref={dialogRef}

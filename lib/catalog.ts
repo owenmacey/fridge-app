@@ -1,7 +1,11 @@
 // Fixed lists the item form offers. Pure data, safe to import from both
 // server and client code.
 
-/** Categories the user picks from. Stored as plain text in items.category. */
+/**
+ * Categories the user picks from. Stored as plain text in items.category,
+ * so adding one needs no database change. The order here is the order of
+ * the shelves on the home page.
+ */
 export const CATEGORIES = [
   "Produce",
   "Dairy & eggs",
@@ -12,6 +16,8 @@ export const CATEGORIES = [
   "Drinks",
   "Leftovers",
   "Frozen",
+  // Shelf-stable food. Not urgent, but recipes will need to know it's there.
+  "Pantry",
   "Other",
 ] as const;
 

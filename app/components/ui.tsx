@@ -121,6 +121,15 @@ export function CheckIcon({ className = "size-[18px]" }: { className?: string })
   );
 }
 
+export function CameraIcon({ className = "size-[18px]" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </svg>
+  );
+}
+
 // Shared button looks.
 export const primaryButton =
   "inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-ink px-5 text-[15px] font-bold text-white transition-colors hover:bg-black disabled:opacity-60";
@@ -131,5 +140,8 @@ export const miniButton =
   "inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border-[1.5px] border-ink/75 bg-white/35 px-2.5 text-[13px] font-semibold text-ink transition-colors hover:bg-white/80";
 export const inputClass =
   "w-full rounded-xl border-[1.5px] border-rule bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors focus:border-ink";
+/** Smaller fields for dense rows, like the receipt review list. */
+export const compactInputClass =
+  "w-full rounded-lg border-[1.5px] border-rule bg-white px-2.5 py-2 text-sm text-ink outline-none transition-colors focus:border-ink";
 export const labelClass = "text-sm font-semibold text-ink";
 export const hintClass = "text-[13px] text-muted";
