@@ -10,7 +10,9 @@
 import { useId, useState } from "react";
 import { CATEGORIES, NAME_SUGGESTIONS, UNIT_SUGGESTIONS } from "@/lib/catalog";
 import { getCategory } from "@/lib/shelf-life";
+import { capitalizeFirst } from "@/lib/text";
 import { Autocomplete } from "./autocomplete";
+import { hintClass, inputClass, labelClass } from "@/app/components/ui";
 
 export type ItemFieldDefaults = {
   name?: string;
@@ -20,18 +22,23 @@ export type ItemFieldDefaults = {
   expires_at?: string | null;
 };
 
-const inputClass =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500";
-const labelClass = "text-sm font-medium text-zinc-700";
-const hintClass = "text-xs text-zinc-500";
+// Suggestions are stored lowercase for matching; show them the way they'll
+// be saved.
+const NAME_OPTIONS = NAME_SUGGESTIONS.map(capitalizeFirst);
 
 export function ItemFields({
   defaults = {},
   expiryHint,
+  autoFocusName = false,
+  pastNames = [],
 }: {
   defaults?: ItemFieldDefaults;
   /** Shown under the expiry date field. */
   expiryHint: string;
+  /** Put the cursor in the name field straight away (used by the popup). */
+  autoFocusName?: boolean;
+  /** Names the user has added before, most often first; suggested first. */
+  pastNames?: readonly string[];
 }) {
   // useId gives ids that are unique on the page and identical on the server
   // and in the browser, so labels and datalists stay connected after hydration.
@@ -47,16 +54,19 @@ export function ItemFields({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-[1fr_5rem_7rem] gap-3">
-        <div className="flex flex-col gap-1">
+      <div className="grid grid-cols-[minmax(0,1fr)_5.5rem] gap-3 sm:grid-cols-[minmax(0,1fr)_5.5rem_8rem]">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-name`} className={labelClass}>
-            Name <span className="text-red-500">*</span>
+            Name
           </label>
           <Autocomplete
             id={`${id}-name`}
             name="name"
             required
-            options={NAME_SUGGESTIONS}
+            options={NAME_OPTIONS}
+            history={pastNames}
+            autoFocus={autoFocusName}
+            autoCapitalize="sentences"
             placeholder="e.g. chicken thighs"
             defaultValue={defaults.name}
             onValueChange={handleNameChange}
@@ -64,7 +74,7 @@ export function ItemFields({
           />
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-quantity`} className={labelClass}>
             Quantity
           </label>
@@ -80,7 +90,7 @@ export function ItemFields({
           />
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="col-span-2 flex flex-col gap-1.5 sm:col-span-1">
           <label htmlFor={`${id}-unit`} className={labelClass}>
             Unit
           </label>
@@ -88,6 +98,7 @@ export function ItemFields({
             id={`${id}-unit`}
             name="unit"
             options={UNIT_SUGGESTIONS}
+            autoCapitalize="none"
             placeholder="e.g. pack"
             defaultValue={defaults.unit ?? ""}
             className={inputClass}
@@ -95,8 +106,8 @@ export function ItemFields({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="flex flex-col gap-1">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-3">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-category`} className={labelClass}>
             Category
           </label>
@@ -120,9 +131,9 @@ export function ItemFields({
           <p className={hintClass}>Filled in from the name when we recognise it.</p>
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label htmlFor={`${id}-expires`} className={labelClass}>
-            Expiry date <span className="font-normal text-zinc-500">(optional)</span>
+            Expiry date <span className="font-normal text-muted">(optional)</span>
           </label>
           <input
             id={`${id}-expires`}

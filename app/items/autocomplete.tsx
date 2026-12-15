@@ -8,29 +8,37 @@
 // list, and the user can always ignore the suggestions and type anything.
 
 import { useId, useState } from "react";
-import { filterSuggestions, findMatchStart } from "@/lib/suggest";
+import { filterSuggestionsWithHistory, findMatchStart } from "@/lib/suggest";
 
 type Props = {
   id: string;
   name: string;
   options: readonly string[];
+  /** The user's own past entries, ranked; shown before `options`. */
+  history?: readonly string[];
   defaultValue?: string;
   placeholder?: string;
   required?: boolean;
   className?: string;
   /** Called whenever the text changes, by typing or by picking an option. */
   onValueChange?: (value: string) => void;
+  autoFocus?: boolean;
+  /** Phone keyboards: "sentences" starts with a capital letter. */
+  autoCapitalize?: "none" | "sentences";
 };
 
 export function Autocomplete({
   id,
   name,
   options,
+  history = [],
   defaultValue = "",
   placeholder,
   required,
   className,
   onValueChange,
+  autoFocus,
+  autoCapitalize,
 }: Props) {
   const listId = useId();
   const [value, setValue] = useState(defaultValue);
@@ -40,7 +48,7 @@ export function Autocomplete({
   // Index of the keyboard-highlighted option, or -1 for none.
   const [active, setActive] = useState(-1);
 
-  const matches = open ? filterSuggestions(options, value) : [];
+  const matches = open ? filterSuggestionsWithHistory(history, options, value) : [];
   const showList = matches.length > 0;
 
   function update(next: string) {
@@ -90,6 +98,8 @@ export function Autocomplete({
         placeholder={placeholder}
         required={required}
         autoComplete="off"
+        autoFocus={autoFocus}
+        autoCapitalize={autoCapitalize}
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={showList}
@@ -109,7 +119,7 @@ export function Autocomplete({
         <ul
           id={listId}
           role="listbox"
-          className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-zinc-200 bg-white py-1 shadow-lg"
+          className="absolute z-10 mt-1 w-full overflow-hidden rounded-xl bg-white py-1 shadow-[0_8px_30px_rgb(20_25_30/0.18)]"
         >
           {matches.map((option, i) => (
             <li
@@ -122,8 +132,8 @@ export function Autocomplete({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => choose(option)}
               onMouseEnter={() => setActive(i)}
-              className={`cursor-pointer px-3 py-2 text-sm text-zinc-700 ${
-                i === active ? "bg-zinc-100 text-zinc-900" : ""
+              className={`cursor-pointer px-3.5 py-2 text-[15px] text-ink ${
+                i === active ? "bg-shelf" : ""
               }`}
             >
               <Highlighted text={option} query={value} />
@@ -143,7 +153,7 @@ function Highlighted({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, start)}
-      <strong className="font-semibold text-zinc-900">{text.slice(start, end)}</strong>
+      <strong className="font-bold">{text.slice(start, end)}</strong>
       {text.slice(end)}
     </>
   );

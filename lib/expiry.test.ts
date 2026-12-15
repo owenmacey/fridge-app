@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getExpiryStatus, formatExpiryLabel, countByStatus } from "./expiry";
+import { getExpiryStatus, formatDaysLeft } from "./expiry";
 
 // Every test pins "today" to a fixed date, so results never depend on
 // when or where the tests run.
@@ -39,27 +39,15 @@ describe("getExpiryStatus", () => {
   });
 });
 
-describe("formatExpiryLabel", () => {
+describe("formatDaysLeft", () => {
   it.each([
-    [null, "No expiry date"],
-    ["2026-12-14", "Expires today"],
-    ["2026-12-15", "Expires in 1 day"],
-    ["2026-12-16", "Expires in 2 days"],
-    ["2026-12-13", "Expired 1 day ago"],
-    ["2026-12-04", "Expired 10 days ago"],
+    [null, "No date"],
+    ["2026-12-14", "Today"],
+    ["2026-12-15", "Tomorrow"],
+    ["2026-12-16", "In 2 days"],
+    ["2026-12-13", "1 day ago"],
+    ["2026-12-04", "10 days ago"],
   ])("%s -> %s", (expiresAt, label) => {
-    expect(formatExpiryLabel(expiresAt, TODAY)).toBe(label);
-  });
-});
-
-describe("countByStatus", () => {
-  it("counts each status, including zeros", () => {
-    const dates = ["2026-12-01", "2026-12-14", "2026-12-15", "2027-01-30", null];
-    expect(countByStatus(dates, TODAY)).toEqual({
-      expired: 1,
-      "use-soon": 2,
-      fresh: 1,
-      unknown: 1,
-    });
+    expect(formatDaysLeft(expiresAt, TODAY)).toBe(label);
   });
 });

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
 import { itemFormSchema } from "@/types/item";
-import { toDateInTimeZone } from "@/lib/dates";
+import { addDays, toDateInTimeZone } from "@/lib/dates";
 import { getCategory, resolveExpiry } from "@/lib/shelf-life";
 
 // FormData gives us strings for every field. Convert empty strings to
@@ -26,9 +26,11 @@ function failWith(path: string, message: string): never {
   redirect(`${path}?error=${encodeURIComponent(message)}`);
 }
 
-export async function addItem(formData: FormData) {
+// Validates and saves a new item. Returns an error message, or null when it
+// worked, so each caller decides what the user sees next.
+async function insertItem(formData: FormData): Promise<string | null> {
   const result = itemFormSchema.safeParse(extractFields(formData));
-  if (!result.success) failWith("/", result.error.issues[0].message);
+  if (!result.success) return result.error.issues[0].message;
 
   // Manually added items were bought "today", in the app's timezone.
   const expiry = resolveExpiry({
@@ -50,10 +52,35 @@ export async function addItem(formData: FormData) {
     source: "manual",
     // user_id is intentionally omitted — Supabase fills it via DEFAULT auth.uid()
   });
-  if (error) failWith("/", `Couldn't add item: ${error.message}`);
+  return error ? `Couldn't add item: ${error.message}` : null;
+}
+
+// The full-page form at /items/new (also what runs if JavaScript is off).
+export async function addItem(formData: FormData) {
+  const error = await insertItem(formData);
+  if (error) failWith("/items/new", error);
 
   revalidatePath("/");
   redirect("/");
+}
+
+export type AddItemState = {
+  error: string | null;
+  /** Bumped on every successful add, so the popup knows to close and reset. */
+  added: number;
+};
+
+// The "Add item" popup. Used with useActionState, so it gets the previous
+// state first and returns the next one instead of changing page.
+export async function addItemFromDialog(
+  previous: AddItemState,
+  formData: FormData,
+): Promise<AddItemState> {
+  const error = await insertItem(formData);
+  if (error) return { error, added: previous.added };
+
+  revalidatePath("/");
+  return { error: null, added: previous.added + 1 };
 }
 
 // id is passed via .bind(null, item.id) in the form component, not from FormData
@@ -110,12 +137,61 @@ export async function deleteItem(id: string) {
   redirect("/");
 }
 
-export async function markAsUsed(id: string) {
+// The quick buttons on the homepage (Used, Tossed, Still good, Toss all).
+// The page updates the screen straight away and these save in the
+// background; revalidatePath sends the fresh page back in the same response.
+// On failure they still redirect, to show the error.
+
+// Marks an item as gone from the fridge. finished_at is what the waste
+// record counts by week.
+async function finishItem(id: string, status: "used" | "discarded") {
   const supabase = createClient(await cookies());
 
-  const { error } = await supabase.from("items").update({ status: "used" }).eq("id", id);
+  const { error } = await supabase
+    .from("items")
+    .update({ status, finished_at: new Date().toISOString() })
+    .eq("id", id);
   if (error) failWith("/", `Couldn't update item: ${error.message}`);
 
   revalidatePath("/");
-  redirect("/");
+}
+
+export async function markAsUsed(id: string) {
+  await finishItem(id, "used");
+}
+
+export async function tossItem(id: string) {
+  await finishItem(id, "discarded");
+}
+
+// "Still good": the user checked an expired item and it's fine. Give it until
+// tomorrow so it lands in Use first; they can edit the date for longer.
+export async function keepItem(id: string) {
+  const supabase = createClient(await cookies());
+  const tomorrow = addDays(toDateInTimeZone(new Date()), 1);
+
+  const { error } = await supabase
+    .from("items")
+    .update({ expires_at: tomorrow, expiry_estimated: false })
+    .eq("id", id);
+  if (error) failWith("/", `Couldn't update item: ${error.message}`);
+
+  revalidatePath("/");
+}
+
+// "Toss all": the server works out which items are expired itself, using
+// the same rule as the page (past their date), rather than trusting a list
+// of ids sent from the browser.
+export async function tossAllExpired() {
+  const supabase = createClient(await cookies());
+  const today = toDateInTimeZone(new Date());
+
+  const { error } = await supabase
+    .from("items")
+    .update({ status: "discarded", finished_at: new Date().toISOString() })
+    .eq("status", "active")
+    .lt("expires_at", today);
+  if (error) failWith("/", `Couldn't toss items: ${error.message}`);
+
+  revalidatePath("/");
 }

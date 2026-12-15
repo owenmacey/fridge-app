@@ -45,6 +45,44 @@ export function addDays(date: DateString, days: number): DateString {
   return fromDayNumber(toDayNumber(date) + days);
 }
 
+// --- Display formats -------------------------------------------------------
+// A DateString has no timezone, so we format it "as UTC": the Date we build
+// is midnight UTC on that day, and formatting in UTC can't shift it to the
+// day before or after.
+
+function formatUtc(date: DateString, options: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options }).format(
+    new Date(toDayNumber(date) * MS_PER_DAY),
+  );
+}
+
+/** "TUE": the day printed on a day-dot sticker. */
+export function formatWeekdayShort(date: DateString): string {
+  return formatUtc(date, { weekday: "short" }).toUpperCase();
+}
+
+/** "Dec 15" */
+export function formatMonthDay(date: DateString): string {
+  return formatUtc(date, { month: "short", day: "numeric" });
+}
+
+/** "Mon, Dec 28" */
+export function formatWeekdayMonthDay(date: DateString): string {
+  return formatUtc(date, { weekday: "short", month: "short", day: "numeric" });
+}
+
+/** "Monday, December 14" */
+export function formatLongDate(date: DateString): string {
+  return formatUtc(date, { weekday: "long", month: "long", day: "numeric" });
+}
+
+/** The Monday on or before `date` (weeks run Monday to Sunday). */
+export function startOfWeek(date: DateString): DateString {
+  // getUTCDay() is 0 for Sunday ... 6 for Saturday; shift so Monday is 0.
+  const daysSinceMonday = (new Date(toDayNumber(date) * MS_PER_DAY).getUTCDay() + 6) % 7;
+  return addDays(date, -daysSinceMonday);
+}
+
 // Which calendar day "today" is depends on where you are. Our server
 // probably runs in UTC, so at 9pm in Toronto it's already tomorrow there.
 // We pick one timezone for the app and always ask "what date is it *there*?"
