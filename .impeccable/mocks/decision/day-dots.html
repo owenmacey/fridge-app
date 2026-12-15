@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FIFO — home screen sketch (day-dots)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:48px;background:#2A2D31;font-family:"Public Sans",system-ui,sans-serif;color:#1C1D1F;padding:32px}
+  .phone{width:390px;height:844px;overflow:hidden;border-radius:36px;position:relative;
+    background:#E3E6E9 repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px);
+    box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .top{height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+  .mark{font-family:"Barlow Condensed";font-weight:800;font-size:30px;letter-spacing:.02em;display:flex;align-items:center;line-height:1}
+  .mark i{display:inline-block;width:22px;height:22px;border-radius:50%;background:#F2A818;margin-left:2px;border:2px solid #1C1D1F}
+  .avatar{width:40px;height:40px;border-radius:50%;background:#1C1D1F;color:#E3E6E9;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .summary{padding:0 20px 12px;font-size:14px;color:#454A50}
+  .summary b{color:#1C1D1F}
+  main{padding:0 20px 120px;display:flex;flex-direction:column;gap:22px}
+  h2{margin:0 0 10px;font-family:"Barlow Condensed";font-weight:700;font-size:22px;letter-spacing:.03em;text-transform:uppercase}
+  h2 small{font-family:"Public Sans";font-weight:500;font-size:13px;letter-spacing:0;text-transform:none;color:#555B62;margin-left:6px}
+  .stack{display:flex;flex-direction:column;gap:10px}
+  .row{position:relative;padding-left:22px}
+  .tape{min-height:56px;padding:8px 14px 8px 34px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:#EADFC3 repeating-linear-gradient(0deg,rgba(120,95,50,.05) 0 2px,transparent 2px 5px);
+    box-shadow:0 1px 2px rgba(40,30,10,.18),0 4px 10px rgba(40,30,10,.06)}
+  .r1 .tape{transform:rotate(-.6deg)} .r2 .tape{transform:rotate(.4deg)} .r3 .tape{transform:rotate(-.3deg)}
+  .big .tape{min-height:68px}
+  .name{font-family:"Barlow Condensed";font-weight:700;font-size:21px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+  .big .name{font-size:25px}
+  .qty{display:block;font-family:"Public Sans";font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;color:#5A5040;margin-top:2px}
+  .when{font-size:13px;font-weight:600;text-align:right;white-space:nowrap}
+  .when span{display:block;font-weight:500;font-size:12px;color:#5A5040}
+  .dot{position:absolute;left:0;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;z-index:1;
+    display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed";font-weight:800;font-size:15px;letter-spacing:.04em;
+    box-shadow:0 2px 3px rgba(0,0,0,.25),inset 0 -2px 0 rgba(0,0,0,.12)}
+  .big .dot{width:54px;height:54px;font-size:17px;left:-4px}
+  .soon{background:#F2A818;color:#1C1D1F}
+  .fresh{background:#237A42;color:#fff}
+  .none{background:#B9BEC4;color:#1C1D1F}
+  .exp{background:#C2321F;color:#fff}
+  .exp::after{content:"";position:absolute;inset:5px;z-index:-1;border-radius:50%;background:linear-gradient(135deg,transparent 47%,rgba(255,255,255,.5) 47% 53%,transparent 53%)}
+  .est{outline:2px dashed currentColor;outline-offset:-7px}
+  .expired .tape{background:#F4D9D3;box-shadow:0 0 0 2px #C2321F}
+  .expired .when{color:#9E2716}
+  .soon-t{color:#7A4F00}
+  .fresh-t{color:#1D6337}
+  .bar{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 28px;background:linear-gradient(transparent,#E3E6E9 30%)}
+  .add{width:100%;height:56px;border:0;border-radius:14px;background:#1C1D1F;color:#fff;font:inherit;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .notes{max-width:360px;color:#D9DDE1;font-size:14px;line-height:1.55}
+  .notes h1{font-family:"Barlow Condensed";font-weight:800;font-size:40px;margin:0 0 4px;color:#fff;letter-spacing:.02em}
+  .notes p{margin:0 0 14px}
+  .key{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+  .key div{display:flex;align-items:center;gap:12px}
+  .key .dot{position:relative;left:auto;top:auto;transform:none;width:34px;height:34px;font-size:12px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="phone" aria-label="FIFO home screen, phone">
+  <header class="top">
+    <div class="mark" aria-label="FIFO">FIF<i aria-hidden="true"></i></div>
+    <div class="avatar" aria-hidden="true">O</div>
+  </header>
+  <p class="summary"><b>1</b> expired · <b>3</b> to use first · <b>9</b> fresh</p>
+  <main>
+    <section>
+      <h2>Toss or check</h2>
+      <div class="row expired r2">
+        <div class="dot exp" aria-label="Expired Sunday">SUN</div>
+        <div class="tape"><div class="name">Cheddar<span class="qty">200 g</span></div><div class="when">Expired 1 day ago</div></div>
+      </div>
+    </section>
+    <section>
+      <h2>Use first<small>next 3 days</small></h2>
+      <div class="stack">
+        <div class="row big r1">
+          <div class="dot soon" aria-label="Expires Tuesday">TUE</div>
+          <div class="tape"><div class="name">Spinach<span class="qty">1 bag</span></div><div class="when soon-t">Tomorrow</div></div>
+        </div>
+        <div class="row big r2">
+          <div class="dot soon" aria-label="Expires Wednesday">WED</div>
+          <div class="tape"><div class="name">Greek yogurt<span class="qty">750 g</span></div><div class="when soon-t">In 2 days</div></div>
+        </div>
+        <div class="row big r3">
+          <div class="dot soon est" aria-label="Expires Thursday, estimated">THU</div>
+          <div class="tape"><div class="name">Strawberries<span class="qty">1 box</span></div><div class="when soon-t">In 3 days<span>estimated</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Dairy &amp; eggs</h2>
+      <div class="stack">
+        <div class="row r2">
+          <div class="dot fresh" aria-label="Expires Sunday">SUN</div>
+          <div class="tape"><div class="name">Milk<span class="qty">2 L</span></div><div class="when fresh-t">In 6 days</div></div>
+        </div>
+        <div class="row r1">
+          <div class="dot fresh est" aria-label="Expires Friday, estimated">FRI</div>
+          <div class="tape"><div class="name">Eggs<span class="qty">12 pcs</span></div><div class="when fresh-t">In 18 days<span>estimated</span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="bar"><button class="add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Label something new</button></div>
+</div>
+
+<aside class="notes">
+  <h1>FIFO</h1>
+  <p>Sketch of the phone home screen in the day-dots direction. Sample data; today is Monday.</p>
+  <div class="key">
+    <div><span class="dot exp">SUN</span>Expired: crossed-out red dot, label outlined red</div>
+    <div><span class="dot soon">TUE</span>Use soon (within 3 days)</div>
+    <div><span class="dot fresh">SUN</span>Fresh</div>
+    <div><span class="dot none">—</span>No expiry date</div>
+    <div><span class="dot soon est">THU</span>Dashed ring = date the app estimated</div>
+  </div>
+  <p>The dot shows the weekday it expires; its colour is the status. Wording on the right says how long is left.</p>
+</aside>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "_about": "Answer key for northgate-clean.png and northgate-rough.png (a made-up store). Names show what we'd want BEFORE capitalizeFirst. Lines that must be SKIPPED: MEMBER SAVINGS, DEPOSIT, SUBTOTAL, HST, TOTAL, DEBIT, CHANGE, rewards and footer lines.",
+  "storeName": "Northgate Foods",
+  "purchaseDate": "2026-12-12",
+  "items": [
+    { "receiptText": "NG WHL MLK 2% 4L", "name": "2% milk", "quantity": 1, "unit": null, "category": "Dairy & eggs", "isFood": true, "tests": "store-brand code (NG) dropped; '4L' is the size, not the quantity" },
+    { "receiptText": "NG LG EGGS 12", "name": "large eggs", "quantity": 1, "unit": null, "category": "Dairy & eggs", "isFood": true, "tests": "'12' is the pack size, not 12 items" },
+    { "receiptText": "BNLS SKNLS CHKN BRST", "name": "boneless skinless chicken breast", "quantity": 1.34, "unit": "kg", "category": "Meat & seafood", "isFood": true, "tests": "weight on the line below" },
+    { "receiptText": "BANANAS", "name": "bananas", "quantity": 0.78, "unit": "kg", "category": "Produce", "isFood": true, "tests": "weight on the line below" },
+    { "receiptText": "KRAFT DNR MAC&CHS 200G", "name": "Kraft Dinner mac and cheese", "quantity": 2, "unit": null, "category": "Pantry", "isFood": true, "tests": "multi-buy '2 @ 1.79'; brand kept; dry food -> Pantry (prompt v2)" },
+    { "receiptText": "GREEK YGRT PLN 750G", "name": "plain greek yogurt", "quantity": 1, "unit": null, "category": "Dairy & eggs", "isFood": true, "tests": "abbreviations" },
+    { "receiptText": "BABY SPINACH 312G", "name": "baby spinach", "quantity": 1, "unit": null, "category": "Produce", "isFood": true, "tests": "easy line" },
+    { "receiptText": "BROCCOLI CROWNS", "name": "broccoli", "quantity": 1, "unit": null, "category": "Produce", "isFood": true, "tests": "easy line" },
+    { "receiptText": "SHRP CHEDDAR 400G", "name": "sharp cheddar cheese", "quantity": 1, "unit": null, "category": "Dairy & eggs", "isFood": true, "tests": "kept even though a discount line follows" },
+    { "receiptText": "PEPSI 2L", "name": "Pepsi", "quantity": 1, "unit": null, "category": "Drinks", "isFood": true, "tests": "brand is the product; deposit line after it skipped" },
+    { "receiptText": "NG FRZN BLUEBERRIES 600G", "name": "frozen blueberries", "quantity": 1, "unit": null, "category": "Frozen", "isFood": true, "tests": "frozen beats produce" },
+    { "receiptText": "CRÈME SURE 14% 500ML", "name": "sour cream", "quantity": 1, "unit": null, "category": "Dairy & eggs", "isFood": true, "tests": "French -> English" },
+    { "receiptText": "PAIN BLANC TRANCHÉ 675G", "name": "sliced white bread", "quantity": 1, "unit": null, "category": "Bakery", "isFood": true, "tests": "French -> English" },
+    { "receiptText": "PAPER TOWEL 6RL", "name": "paper towels", "quantity": 1, "unit": null, "category": "Other", "isFood": false, "tests": "non-food" }
+  ]
+}
