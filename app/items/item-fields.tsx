@@ -23,8 +23,8 @@ export type ItemFieldDefaults = {
 };
 
 // Suggestions are stored lowercase for matching; show them the way they'll
-// be saved.
-const NAME_OPTIONS = NAME_SUGGESTIONS.map(capitalizeFirst);
+// be saved. Also used by the receipt review screen.
+export const NAME_OPTIONS = NAME_SUGGESTIONS.map(capitalizeFirst);
 
 export function ItemFields({
   defaults = {},

@@ -25,6 +25,8 @@ type Props = {
   autoFocus?: boolean;
   /** Phone keyboards: "sentences" starts with a capital letter. */
   autoCapitalize?: "none" | "sentences";
+  /** For fields with no visible <label>, like the receipt review rows. */
+  ariaLabel?: string;
 };
 
 export function Autocomplete({
@@ -39,6 +41,7 @@ export function Autocomplete({
   onValueChange,
   autoFocus,
   autoCapitalize,
+  ariaLabel,
 }: Props) {
   const listId = useId();
   const [value, setValue] = useState(defaultValue);
@@ -100,6 +103,7 @@ export function Autocomplete({
         autoComplete="off"
         autoFocus={autoFocus}
         autoCapitalize={autoCapitalize}
+        aria-label={ariaLabel}
         role="combobox"
         aria-autocomplete="list"
         aria-expanded={showList}

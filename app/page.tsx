@@ -1,11 +1,12 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { logout } from "./login/actions";
 import { FridgeView } from "./fridge-view";
-import { SiteHeader } from "./components/ui";
-import { AddItemDialog } from "./add-item-dialog";
+import { CameraIcon, PlusIcon, SiteHeader, outlineButton } from "./components/ui";
+import { AddItemButton, AddItemDialog } from "./add-item-dialog";
 import { getPastNames } from "./items/past-names";
 import { addDays, startOfWeek, toDateInTimeZone } from "@/lib/dates";
 import { summarizeWaste, type FinishedItem, type FridgeItem } from "@/lib/fridge";
@@ -22,6 +23,10 @@ export default function Home({ searchParams }: Props) {
     <div className="mx-auto w-full max-w-[1180px] px-4 pb-28 md:px-7 md:pb-20">
       <SiteHeader>
         <div className="flex items-center gap-3.5">
+          <Link href="/scan" className={`${outlineButton} h-12 max-md:hidden`}>
+            <CameraIcon />
+            Scan receipt
+          </Link>
           {/* The button works straight away with the built-in suggestions;
               the user's own past names arrive a moment later. */}
           <Suspense fallback={<AddItemDialog />}>
@@ -41,6 +46,26 @@ export default function Home({ searchParams }: Props) {
         <Fridge />
       </Suspense>
 
+      <PhoneActions />
+    </div>
+  );
+}
+
+/** Phones: the two ways to add food, at the bottom where a thumb reaches. */
+function PhoneActions() {
+  return (
+    <div className="fixed right-4 bottom-5 z-20 flex items-center gap-3 md:hidden">
+      <Link
+        href="/scan"
+        aria-label="Scan receipt"
+        className="inline-flex size-14 items-center justify-center rounded-full border-[1.5px] border-ink bg-shelf text-ink shadow-[0_8px_24px_rgb(0_0_0/0.18)]"
+      >
+        <CameraIcon className="size-6" />
+      </Link>
+      <AddItemButton className="inline-flex h-14 items-center gap-2 rounded-full bg-ink px-5 text-base font-bold text-white shadow-[0_8px_24px_rgb(0_0_0/0.3)]">
+        <PlusIcon className="size-5" />
+        Add item
+      </AddItemButton>
     </div>
   );
 }
