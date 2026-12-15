@@ -1,43 +1,131 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* FIFO's palette and fonts, as Tailwind theme tokens: `bg-steel`,
+   `text-ink`, `font-label` and so on all come from here. */
+@theme {
+  --color-steel: #e3e6e9; /* page: brushed stainless */
+  --color-steel-deep: #c9cfd5; /* the "needs you" panel */
+  --color-shelf: #eef0f2; /* quiet cards and lists */
+  --color-rule: #d5dade;
+  --color-ink: #1c1d1f;
+  --color-muted: #555b62;
+  --color-tape: #eadfc3;
+  --color-tape-ink: #5a5040;
+
+  --color-expired: #c2321f;
+  --color-expired-ink: #9e2716;
+  --color-expired-tint: #f4d9d3;
+  --color-soon: #f2a818;
+  --color-soon-ink: #7a4f00;
+  --color-fresh: #237a42;
+  --color-fresh-ink: #1d6337;
+  --color-undated: #b9bec4;
+
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-label: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-/* The pages use light backgrounds (bg-white / bg-zinc-50) even when the OS
-   is in dark mode, so form fields must not inherit the light dark-mode text
-   color above. Tailwind's default placeholder is 50% of the text color,
-   which was nearly invisible; zinc-500 stays readable but clearly "hint". */
 @layer base {
-  input,
-  textarea,
-  select {
-    color: var(--color-zinc-900);
+  /* Light on purpose, whatever the OS theme: it's used in a bright kitchen. */
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    color: var(--color-ink);
+    background: var(--color-steel)
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, transparent 1px 3px);
   }
 
   ::placeholder {
-    color: var(--color-zinc-500);
+    color: var(--color-muted);
     opacity: 1; /* Firefox fades placeholders by default */
+  }
+
+  ::selection {
+    background: var(--color-soon);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* <details> rows draw their own chevron. */
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* A strip of masking tape: the label an item is written on. */
+  .tape {
+    background: var(--color-tape)
+      repeating-linear-gradient(0deg, rgb(120 95 50 / 0.05) 0 2px, transparent 2px 5px);
+    box-shadow:
+      0 1px 2px rgb(40 30 10 / 0.22),
+      0 4px 10px rgb(40 30 10 / 0.08);
+  }
+  .tape-expired {
+    background: var(--color-expired-tint);
+    box-shadow: 0 0 0 2px var(--color-expired);
+  }
+  /* Labels are stuck on by hand, so none sits perfectly straight. */
+  .tilt-0 { rotate: -0.6deg; }
+  .tilt-1 { rotate: 0.4deg; }
+  .tilt-2 { rotate: -0.3deg; }
+
+  /* The round day-dot sticker. */
+  .day-dot {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    font-family: var(--font-label);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow:
+      0 2px 3px rgb(0 0 0 / 0.25),
+      inset 0 -2px 0 rgb(0 0 0 / 0.12);
+  }
+  /* An estimated date gets a dashed ring inside the sticker. */
+  .day-dot-estimated {
+    outline: 2px dashed currentColor;
+    outline-offset: -7px;
+  }
+  /* Expired: the sticker is struck through. */
+  .day-dot-expired::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: linear-gradient(
+      135deg,
+      transparent 47%,
+      rgb(255 255 255 / 0.5) 47% 53%,
+      transparent 53%
+    );
+  }
+
+  /* Chevron on <details> rows turns when opened. */
+  .chevron {
+    transition: rotate 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  details[open] > summary .chevron {
+    rotate: 90deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
   }
 }

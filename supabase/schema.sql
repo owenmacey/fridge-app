@@ -16,12 +16,19 @@ create table public.items (
   source           text not null default 'manual'
                      check (source in ('manual', 'receipt', 'photo')),
   status           text not null default 'active'
-                     check (status in ('active', 'used', 'discarded'))
+                     check (status in ('active', 'used', 'discarded')),
+  -- When the item was marked used or tossed; feeds the waste record.
+  finished_at      timestamptz
 );
 
 -- The homepage asks for "my active items, soonest expiry first".
 create index items_user_status_expires_idx
   on public.items (user_id, status, expires_at);
+
+-- The waste record asks for "my used/tossed items since <date>".
+create index items_user_finished_idx
+  on public.items (user_id, finished_at)
+  where status in ('used', 'discarded');
 
 -- Row Level Security: without policies, nobody can read or write anything.
 -- Each policy lets a user touch only rows where user_id is their own id.

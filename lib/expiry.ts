@@ -26,37 +26,20 @@ export function getExpiryStatus(
   return "fresh";
 }
 
-/** "Expires today", "Expires in 2 days", "Expired 1 day ago", ... */
-export function formatExpiryLabel(
+/**
+ * The short "how long is left" text on each label:
+ * "Today", "Tomorrow", "In 5 days", "1 day ago", "No date".
+ */
+export function formatDaysLeft(
   expiresAt: DateString | null,
   today: DateString,
 ): string {
-  if (!expiresAt) return "No expiry date";
+  if (!expiresAt) return "No date";
 
   const daysLeft = daysBetween(today, expiresAt);
 
-  if (daysLeft === 0) return "Expires today";
-  if (daysLeft > 0) return `Expires in ${pluralDays(daysLeft)}`;
-  return `Expired ${pluralDays(-daysLeft)} ago`;
-}
-
-function pluralDays(n: number): string {
-  return n === 1 ? "1 day" : `${n} days`;
-}
-
-/** Counts items per status, for the summary at the top of the homepage. */
-export function countByStatus(
-  expiryDates: (DateString | null)[],
-  today: DateString,
-): Record<ExpiryStatus, number> {
-  const counts: Record<ExpiryStatus, number> = {
-    expired: 0,
-    "use-soon": 0,
-    fresh: 0,
-    unknown: 0,
-  };
-  for (const expiresAt of expiryDates) {
-    counts[getExpiryStatus(expiresAt, today)]++;
-  }
-  return counts;
+  if (daysLeft === 0) return "Today";
+  if (daysLeft === 1) return "Tomorrow";
+  if (daysLeft > 1) return `In ${daysLeft} days`;
+  return daysLeft === -1 ? "1 day ago" : `${-daysLeft} days ago`;
 }
