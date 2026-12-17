@@ -105,5 +105,5 @@ Known limitations
 Shelf-life matching currently goes by the last food word in a name, so "Kraft mac and cheese" gets cheese timing. Category-first matching is next on the roadmap.
 Some vague receipt lines get vague names. The review screen is where you fix them.
 HEIC photos only open in Safari, and photos over 5 MB are rejected.
----
+
 Built by Owen Macey, Computer Science (AI specialization) at Queen's University.
