@@ -1,6 +1,6 @@
-# FIFO — fridge & expiry tracker
+# FIFO: fridge and expiry tracker
 
-**First in, first out.** FIFO shows you what in your fridge to use first, so less food gets thrown out. Snap a photo of a grocery receipt and a vision model turns it into inventory, with estimated expiry dates you can review before anything is saved.
+Named after the **First in, first out.** FIFO shows you what in your fridge to use first, so less food gets thrown out. Snap a photo of a grocery receipt and a vision model turns it into inventory, with estimated expiry dates you can review before anything is saved.
 
 **Live demo:** [fridge-app-hazel-two.vercel.app](https://fridge-app-hazel-two.vercel.app/)
 ---
@@ -9,7 +9,7 @@
 
 - **Receipt scanning:** Take a photo with your phone camera (or drop one in on desktop). A vision model reads the receipt, cleans up names like `GV WHL MLK 2%` into `2% milk`, sorts items into categories, and skips non-food lines like bags and taxes.
 - **Review before saving:** Every scanned item appears on an editable review screen. Nothing reaches the database until you confirm.
-- **Expiry at a glance:** Colour-coded weekday "day-dots", borrowed from restaurant kitchens: red for expired, amber for use soon, green for fresh, grey for no date. A dashed outline means the date was estimated rather than entered.
+- **Expiry at a glance:** Colour-coded weekday "day-dots", borrowed from restaurant kitchens: red for expired, yellow for use soon, green for fresh, grey for no date. A dashed outline means the date was estimated rather than entered.
 - **"Needs you" panel:** Expired items to toss or check, and items to use first, in a layout that adapts to how many there are.
 - **Estimated expiry dates:** A shelf-life lookup fills in dates for receipt items and for anything added without a date.
 - **Waste record:** Four weeks of eaten vs tossed, plus a shopping list built from what you're about to use up.
