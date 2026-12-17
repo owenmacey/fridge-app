@@ -2,7 +2,7 @@
 
 **First in, first out.** FIFO shows you what in your fridge to use first, so less food gets thrown out. Snap a photo of a grocery receipt and a vision model turns it into inventory, with estimated expiry dates you can review before anything is saved.
 
-**Live demo:** [your-app.vercel.app](https://fridge-app-hazel-two.vercel.app/)
+**Live demo:** [fridge-app-hazel-two.vercel.app](https://fridge-app-hazel-two.vercel.app/)
 ---
 
 ## Features
