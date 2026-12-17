@@ -2,24 +2,18 @@
 
 **First in, first out.** FIFO shows you what in your fridge to use first, so less food gets thrown out. Snap a photo of a grocery receipt and a vision model turns it into inventory, with estimated expiry dates you can review before anything is saved.
 
-**Live demo:** [your-app.vercel.app](https://your-app.vercel.app) · Demo login: `demo@example.com` / `ask-me`
-
-<!-- Add 2–3 screenshots here: home page on desktop, receipt review screen on a phone -->
-<!-- ![FIFO home page](docs/home.png) -->
-
-Used day to day on phones in the kitchen by my household and an outside tester, whose feedback shapes the roadmap.
-
+**Live demo:** [your-app.vercel.app](https://fridge-app-hazel-two.vercel.app/)
 ---
 
 ## Features
 
-- **Receipt scanning.** Take a photo with your phone camera (or drop one in on desktop). A vision model reads the receipt, cleans up names like `GV WHL MLK 2%` into `2% milk`, sorts items into categories, and skips non-food lines like bags and taxes.
-- **Review before saving.** Every scanned item appears on an editable review screen. Nothing reaches the database until you confirm.
-- **Expiry at a glance.** Colour-coded weekday "day-dots", borrowed from restaurant kitchens: red for expired, amber for use soon, green for fresh, grey for no date. A dashed outline means the date was estimated rather than entered.
-- **"Needs you" panel.** Expired items to toss or check, and items to use first, in a layout that adapts to how many there are.
-- **Estimated expiry dates.** A shelf-life lookup fills in dates for receipt items and for anything added without a date.
-- **Waste record.** Four weeks of eaten vs tossed, plus a shopping list built from what you're about to use up.
-- **Fast on a phone.** Quick actions update the screen instantly with optimistic UI while the server saves in the background.
+- **Receipt scanning:** Take a photo with your phone camera (or drop one in on desktop). A vision model reads the receipt, cleans up names like `GV WHL MLK 2%` into `2% milk`, sorts items into categories, and skips non-food lines like bags and taxes.
+- **Review before saving:** Every scanned item appears on an editable review screen. Nothing reaches the database until you confirm.
+- **Expiry at a glance:** Colour-coded weekday "day-dots", borrowed from restaurant kitchens: red for expired, amber for use soon, green for fresh, grey for no date. A dashed outline means the date was estimated rather than entered.
+- **"Needs you" panel:** Expired items to toss or check, and items to use first, in a layout that adapts to how many there are.
+- **Estimated expiry dates:** A shelf-life lookup fills in dates for receipt items and for anything added without a date.
+- **Waste record:** Four weeks of eaten vs tossed, plus a shopping list built from what you're about to use up.
+- **Fast on a phone:** Quick actions update the screen instantly with optimistic UI while the server saves in the background.
 
 ## Tech stack
 
@@ -34,7 +28,7 @@ Used day to day on phones in the kitchen by my household and an outside tester, 
 
 ## Architecture
 
-A 3-tier layered client-server design. The browser only renders and submits forms; all logic, and every secret, stays on the server.
+A 3-tier layered client-server design
 
 ```mermaid
 flowchart TB
@@ -81,12 +75,12 @@ review screen (edit, untick)
 
 A few design decisions worth calling out:
 
-- **Structured Outputs plus zod validation.** The model is constrained to a strict JSON schema, and the reply is validated again with zod before use. A wrong *shape* fails the scan with a clear error; an odd *value* (an impossible date, a quantity of 0, a blank name) is dropped instead of saved.
-- **Human in the loop.** Receipt lines are often vague, so the review screen is a required step, not an optional one.
-- **Knowing when not to use AI.** Expiry dates come from a deterministic shelf-life lookup, not the model. It's free, instant and testable, and receipts don't print expiry dates anyway.
-- **The API key never reaches the browser.** It's read in a single `server-only` module, and the build fails if client code ever imports it.
-- **Cost control.** Images are compressed in the browser before upload, and the account has a monthly spending cap.
-- **Versioned prompt.** The model instructions live in their own file with a version number, so changes can be compared over time.
+- **Structured Outputs plus zod validation:** The model is constrained to a strict JSON schema, and the reply is validated again with zod before use. A wrong *shape* fails the scan with a clear error; an odd *value* (an impossible date, a quantity of 0, a blank name) is dropped instead of saved.
+- **Human in the loop:** Receipt lines are often vague, so the review screen is a required step, not an optional one.
+- **Knowing when not to use AI:** Expiry dates come from a deterministic shelf-life lookup, not the model. It's free, instant and testable, and receipts don't print expiry dates anyway.
+- **The API key never reaches the browser:** It's read in a single `server-only` module, and the build fails if client code ever imports it.
+- **Cost control:** Images are compressed in the browser before upload, and the account has a monthly spending cap.
+- **Versioned prompt:** The model instructions live in their own file with a version number, so changes can be compared over time.
 
 ## Testing
 
@@ -145,5 +139,5 @@ and open http://localhost:3000.
 
 ---
 
-Built by **Owen Macey**, Computer Science (AI specialization) at Queen's University.
-[LinkedIn](https://linkedin.com/in/your-profile) · [GitHub](https://github.com/owenmacey)
+Built by **Owen Macey**, Computer Science (AI Specialization) at Queen's University.
+[LinkedIn](https://linkedin.com/in/owen-macey-477535368/) · [GitHub](https://github.com/owenmacey)
